@@ -103,11 +103,46 @@ func TestAnEventSignatureFollowsWhatCounts(t *testing.T) {
 }
 
 func TestTheZoneOfAnEvent(t *testing.T) {
+	for win, iana := range windowsToIANA {
+		if _, err := time.LoadLocation(iana); err != nil {
+			t.Errorf("%q -> %q: %v", win, iana, err)
+		}
+	}
+	for win, iana := range windowsZones {
+		if got := windowsToIANA[win]; got != iana {
+			t.Errorf("windowsToIANA[%q] = %q, want %q", win, got, iana)
+		}
+	}
 	for zone, want := range map[string]string{"": "2026-07-01T10:00:00Z", "UTC": "2026-07-01T10:00:00Z",
 		"GMT Standard Time": "2026-07-01T09:00:00Z", "Europe/Paris": "2026-07-01T08:00:00Z",
-		"Local": "2026-07-01T10:00:00Z", "Unknown Standard Time": "2026-07-01T10:00:00Z"} {
+		"Local": "2026-07-01T10:00:00Z", "Unknown Standard Time": "2026-07-01T10:00:00Z",
+		"Coordinated Universal Time":     "2026-07-01T10:00:00Z",
+		"Eastern Standard Time":          "2026-07-01T14:00:00Z",
+		"Central Standard Time":          "2026-07-01T15:00:00Z",
+		"Mountain Standard Time":         "2026-07-01T16:00:00Z",
+		"Pacific Standard Time":          "2026-07-01T17:00:00Z",
+		"Tokyo Standard Time":            "2026-07-01T01:00:00Z",
+		"India Standard Time":            "2026-07-01T04:30:00Z",
+		"China Standard Time":            "2026-07-01T02:00:00Z",
+		"AUS Eastern Standard Time":      "2026-07-01T00:00:00Z",
+		"E. South America Standard Time": "2026-07-01T13:00:00Z",
+		"FLE Standard Time":              "2026-07-01T07:00:00Z"} {
 		if got := (graphTime{DateTime: "2026-07-01T10:00:00.0000000", Zone: zone}).utc(); got != want {
-			t.Errorf("%q: %s, want %s", zone, got, want)
+			t.Errorf("summer %q: %s, want %s", zone, got, want)
+		}
+	}
+	for zone, want := range map[string]string{
+		"GMT Standard Time":              "2026-01-15T10:00:00Z",
+		"Eastern Standard Time":          "2026-01-15T15:00:00Z",
+		"Pacific Standard Time":          "2026-01-15T18:00:00Z",
+		"Tokyo Standard Time":            "2026-01-15T01:00:00Z",
+		"India Standard Time":            "2026-01-15T04:30:00Z",
+		"China Standard Time":            "2026-01-15T02:00:00Z",
+		"AUS Eastern Standard Time":      "2026-01-14T23:00:00Z",
+		"E. South America Standard Time": "2026-01-15T13:00:00Z",
+	} {
+		if got := (graphTime{DateTime: "2026-01-15T10:00:00.0000000", Zone: zone}).utc(); got != want {
+			t.Errorf("winter %q: %s, want %s", zone, got, want)
 		}
 	}
 	if got := (graphTime{DateTime: "soon"}).utc(); got != "" {

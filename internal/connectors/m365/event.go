@@ -72,7 +72,7 @@ func (g graphTime) utc() string {
 
 // zoneNamed is a zone of Graph, UTC when it is not known.
 func zoneNamed(name string) *time.Location {
-	if known := windowsZones[name]; known != "" {
+	if known := windowsToIANA[name]; known != "" {
 		name = known
 	}
 	if name == "Local" { // Go reads it as the zone of the machine
