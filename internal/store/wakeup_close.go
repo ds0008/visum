@@ -240,8 +240,8 @@ func (d *DB) populateWakeupBriefParts(ctx context.Context, res *WakeupCloseResul
 
 func briefPartMissingWarning(tr *core.Translator, partKey string, err error) string {
 	msg := err.Error()
-	if len(msg) > 120 {
-		msg = msg[:120]
+	if runes := []rune(msg); len(runes) > 120 {
+		msg = string(runes[:120])
 	}
 	return tr.T("msg.services_brief.part_missing",
 		core.StringParam("partie", tr.Name(core.CategoryKeys, partKey)), //nolint:misspell // catalogue parameter name, shared with Python
