@@ -124,6 +124,7 @@ func TestTheZoneOfAnEvent(t *testing.T) {
 		"Tokyo Standard Time":            "2026-07-01T01:00:00Z",
 		"India Standard Time":            "2026-07-01T04:30:00Z",
 		"China Standard Time":            "2026-07-01T02:00:00Z",
+		"Central Asia Standard Time":     "2026-07-01T04:00:00Z",
 		"AUS Eastern Standard Time":      "2026-07-01T00:00:00Z",
 		"E. South America Standard Time": "2026-07-01T13:00:00Z",
 		"FLE Standard Time":              "2026-07-01T07:00:00Z"} {
@@ -138,6 +139,7 @@ func TestTheZoneOfAnEvent(t *testing.T) {
 		"Tokyo Standard Time":            "2026-01-15T01:00:00Z",
 		"India Standard Time":            "2026-01-15T04:30:00Z",
 		"China Standard Time":            "2026-01-15T02:00:00Z",
+		"Central Asia Standard Time":     "2026-01-15T04:00:00Z",
 		"AUS Eastern Standard Time":      "2026-01-14T23:00:00Z",
 		"E. South America Standard Time": "2026-01-15T13:00:00Z",
 	} {

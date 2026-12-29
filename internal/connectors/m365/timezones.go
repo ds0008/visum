@@ -12,7 +12,7 @@ var windowsToIANA = map[string]string{
 	"Bangladesh Standard Time":        "Asia/Dhaka",
 	"Canada Central Standard Time":    "America/Regina",
 	"Cen. Australia Standard Time":    "Australia/Adelaide",
-	"Central Asia Standard Time":      "Asia/Almaty",
+	"Central Asia Standard Time":      "Asia/Bishkek",
 	"Central Europe Standard Time":    "Europe/Budapest",
 	"Central European Standard Time":  "Europe/Warsaw",
 	"Central Standard Time":           "America/Chicago",
